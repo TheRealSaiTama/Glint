@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glint"
+version = "0.1.0"
+description = "Windows hover-inspection assistant combining UI Automation, Windows OCR, and Gemini multimodal AI."
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "pillow>=11.0.0",
+    "uiautomation>=2.0.29",
+    "winrt-runtime>=3.0.0",
+    "winrt-Windows.Foundation",
+    "winrt-Windows.Foundation.Collections",
+    "winrt-Windows.Globalization",
+    "winrt-Windows.Graphics.Imaging",
+    "winrt-Windows.Media.Ocr",
+    "winrt-Windows.Storage.Streams",
+]
+
+[project.scripts]
+glint = "glint.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["glint*"]

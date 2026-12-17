@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glint hover field notes</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 44px 56px; background: #f6f3ec; color: #1c2430;
+    font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.5;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #9a5b2c; font-weight: 700; }
+  h1 { font-size: 40px; line-height: 1.12; margin: 8px 0 18px; letter-spacing: -.02em; }
+  p { font-size: 18px; margin: 0 0 18px; max-width: 760px; }
+  .lede { font-size: 21px; color: #354357; }
+  .row { display: flex; gap: 28px; align-items: center; margin: 22px 0 30px; }
+  a { color: #0d5f56; font-weight: 600; font-size: 18px; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  button {
+    font: 600 16px "Segoe UI", sans-serif; color: white; background: #0f766e;
+    border: 0; border-radius: 10px; padding: 12px 20px; cursor: pointer;
+  }
+  button.secondary { background: #243247; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #5a6677; margin-bottom: 6px; }
+  input { font: 400 17px "Segoe UI", sans-serif; padding: 10px 12px; width: 300px; border: 1px solid #c5c9d0; border-radius: 8px; background: white; color: #1c2430; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 30px; align-items: start; }
+  .card { background: white; border: 1px solid #e1ddd3; border-radius: 14px; padding: 22px; }
+  .poster { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .canvas-wrap { position: relative; }
+  canvas { width: 100%; height: auto; display: block; border-radius: 12px; }
+  h2 { font-size: 20px; margin: 0 0 12px; }
+  .small { font-size: 15px; color: #5a6677; margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Glint · hover field notes</div>
+  <h1>Everyday things worth understanding</h1>
+  <p class="lede">This paragraph is plain text. Rest the cursor on it and Glint should tell you it is text, then show you the words underneath the pointer.</p>
+  <p>It also recognises interactive things: a link should come back as a hyperlink, and a button as a button. Nothing here needs the network.</p>
+  <div class="row">
+    <a href="https://example.com/field-guide">Read the field guide</a>
+    <button id="save">Save changes</button>
+    <button class="secondary" id="share">Share notes</button>
+  </div>
+  <div>
+    <label for="project">Project name</label>
+    <input id="project" type="text" value="Glint first version">
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>Picture with no alt text</h2>
+      <img class="poster" src="poster.png" alt="">
+      <p class="small">UI Automation has no label or text to report here, so Glint should read this picture with Windows OCR.</p>
+    </div>
+    <div class="card">
+      <h2>Canvas-rendered note</h2>
+      <div class="canvas-wrap"><canvas id="note" width="760" height="440"></canvas></div>
+      <p class="small">Drawn pixels, not DOM text. Another good fallback test.</p>
+    </div>
+  </div>
+</div>
+<script>
+  const c = document.getElementById('note');
+  const g = c.getContext('2d');
+  g.fillStyle = '#172033'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#f4c56a'; g.font = '700 26px Segoe UI, sans-serif';
+  g.fillText('CANVAS FIELD NOTE', 42, 70);
+  g.fillStyle = '#f5f7fb'; g.font = '700 46px Segoe UI, sans-serif';
+  g.fillText('Pixels can still', 42, 150);
+  g.fillText('tell a story.', 42, 206);
+  g.fillStyle = '#9fb0c8'; g.font = '400 25px Segoe UI, sans-serif';
+  g.fillText('Windows OCR reads text drawn on canvas,', 42, 276);
+  g.fillText('images, video frames and games.', 42, 314);
+  g.fillStyle = '#6fe3c1'; g.font = '600 22px Segoe UI, sans-serif';
+  g.fillText('No API key. No network. Local only.', 42, 376);
+</script>
+</body>
+</html>
