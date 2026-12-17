@@ -22,12 +22,9 @@
 
 ---
 
-<div align="center">
-  <h3>Watch Glint in Action</h3>
-  <a href="https://github.com/TheRealSaiTama/Glint/releases/download/v0.1.0/glint-promo.mp4" title="Watch the Glint Promo Film">
-    <img src="docs/assets/promo-preview.png" alt="Watch Glint Promo Film" width="94%" />
-  </a>
-</div>
+## Watch Glint in Action
+
+https://github.com/user-attachments/assets/5a5686e0-fd06-4195-bb52-7434636b537e
 
 ---
 
