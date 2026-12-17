@@ -1,6 +1,8 @@
 """Main Glint background application: blink-fast full-screen + line solver with ON/OFF & Pin shortcuts."""
 from __future__ import annotations
 
+import ctypes
+from ctypes import wintypes
 import math
 import threading
 import time
@@ -194,9 +196,22 @@ class GlintApp:
             self._worker_sem.release()
 
     def run(self) -> None:
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
+        kernel32.CreateMutexW.restype = wintypes.HANDLE
+        kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+        kernel32.CloseHandle.restype = wintypes.BOOL
+
+        mutex = kernel32.CreateMutexW(None, False, "Local\\GlintSingleInstanceMutex")
+        if mutex and ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS
+            kernel32.CloseHandle(mutex)
+            print("Glint is already running in the background.", flush=True)
+            return
+
         threading.Thread(target=self.analyzer.warmup, name="glint-warmup", daemon=True).start()
         self._hotkeys.start()
-        reg = ", ".join(self._hotkeys.registered) if self._hotkeys.registered else "none"
+        active_keys = self._hotkeys.registered + [f"{s} (hook)" for s in self._hotkeys.hook_registered]
+        reg = ", ".join(active_keys) if active_keys else "none"
 
         print(f"Glint is running ({self.config.model}).", flush=True)
         print(f"  Shortcuts active: {reg}  (ON/OFF: {self.config.toggle_hotkey} or ctrl+shift+space | Pin card: {self.config.pin_hotkey})", flush=True)
@@ -207,3 +222,5 @@ class GlintApp:
             pass
         finally:
             self._hotkeys.stop()
+            if mutex:
+                kernel32.CloseHandle(mutex)

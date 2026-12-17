@@ -8,4 +8,6 @@ tools/edge-profile/
 tools/*.png
 dist/
 build/
+evidence/
+glint-crash.log
 *.spec

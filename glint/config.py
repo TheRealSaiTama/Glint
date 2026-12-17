@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -11,13 +12,17 @@ def _load_dotenv() -> None:
         Path.cwd() / ".env",
         Path(__file__).resolve().parent.parent / ".env",
     ]
+    # Frozen builds ship .env beside Glint.exe; load it even when launched from
+    # another working directory (for example the HKCU Run startup entry).
+    if getattr(sys, "frozen", False):
+        candidates.insert(0, Path(sys.executable).resolve().parent / ".env")
     seen: set[Path] = set()
     for env_path in candidates:
         resolved = env_path.resolve()
         if resolved in seen or not resolved.is_file():
             continue
         seen.add(resolved)
-        for raw_line in resolved.read_text(encoding="utf-8").splitlines():
+        for raw_line in resolved.read_text(encoding="utf-8-sig").splitlines():
             line = raw_line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
